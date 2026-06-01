@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Void - Let it Go</title>
+    <style>
+        /* Define theme variables for smooth switching */
+        :root {
+            --bg-color: #121212;
+            --container-bg: #1a1a1a;
+            --border-color: #2a2a2a;
+            --control-border: #444;
+            --text-color: #e0e0e0;
+            --text-main: #fff;
+            --heading-color: #888;
+            --subtitle-color: #555;
+            --btn-text: #aaa;
+            --btn-hover-bg: #fff;
+            --btn-hover-text: #000;
+            --disabled-color: #333;
+            --disabled-border: #222;
+        }
+
+        /* Light theme styles */
+        body.light-theme {
+            --bg-color: #f5f5f5;
+            --container-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --control-border: #cccccc;
+            --text-color: #333333;
+            --text-main: #111111;
+            --heading-color: #666666;
+            --subtitle-color: #888888;
+            --btn-text: #555555;
+            --btn-hover-bg: #111111;
+            --btn-hover-text: #ffffff;
+            --disabled-color: #cccccc;
+            --disabled-border: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; /* Removes flash on mobile tap */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Better scrolling flow on mobile */
+            min-height: 100vh;
+            padding: 16px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header layout containing title & theme switcher */
+        .header-wrapper {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            gap: 16px;
+        }
+
+        .title-area {
+            text-align: left;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 4px;
+            color: var(--heading-color);
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        p.subtitle {
+            font-size: 0.85rem;
+            color: var(--subtitle-color);
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        /* Theme Toggle Button adjusted for thumb reach */
+        #themeToggleBtn {
+            background: transparent;
+            border: 1px solid var(--control-border);
+            color: var(--btn-text);
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        #themeToggleBtn:hover {
+            background-color: var(--btn-hover-bg);
+            color: var(--btn-hover-text);
+            border-color: var(--btn-hover-bg);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        textarea {
+            width: 100%;
+            height: 45vh; /* Adapts cleanly across different screen heights */
+            min-height: 280px;
+            background-color: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            padding: 16px;
+            font-size: 1rem; /* Prevents iOS auto-zoom on focus */
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            border-color: var(--control-border);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.02);
+        }
+
+        .control-panel {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column; /* Stack controls elegantly on small screens */
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .save-container {
+            display: flex;
+            border: 1px solid var(--control-border);
+            border-radius: 6px;
+            overflow: hidden;
+            width: 100%;
+            transition: border-color 0.3s ease;
+        }
+
+        select {
+            background-color: var(--container-bg);
+            color: var(--btn-text);
+            border: none;
+            border-right: 1px solid var(--control-border);
+            padding: 0 12px;
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+            flex: 1;
+            height: 48px; /* Ideal mobile touch dimension */
+            transition: all 0.3s ease;
+        }
+
+        button {
+            background-color: transparent;
+            border: none;
+            color: var(--btn-text);
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        #downloadBtn {
+            flex: 1.2;
+        }
+
+        #downloadBtn:hover {
+            background-color: var(--btn-hover-bg);
+            color: var(--btn-hover-text);
+        }
+
+        #releaseBtn {
+            border: 1px solid var(--control-border);
+            border-radius: 6px;
+            width: 100%;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        #releaseBtn:hover {
+            background-color: #ff4a4a;
+            color: #fff;
+            border-color: #ff4a4a;
+        }
+
+        button:disabled, select:disabled {
+            border-color: var(--disabled-border) !important;
+            color: var(--disabled-color) !important;
+            cursor: not-allowed;
+            background-color: transparent !important;
+        }
+
+        .fade-out {
+            animation: disappear 2s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes disappear {
+            0% { opacity: 1; filter: blur(0px); transform: scale(1); }
+            100% { opacity: 0; filter: blur(8px); transform: scale(0.98); }
+        }
+
+        /* Desktop optimizations */
+        @media (min-width: 480px) {
+            body {
+                justify-content: center;
+                padding: 20px;
+                overflow: hidden;
+            }
+            h1 { font-size: 1.8rem; }
+            .control-panel {
+                flex-direction: row; /* Horizontal row alignment for wide screens */
+                justify-content: space-between;
+            }
+            .save-container { width: auto; }
+            #releaseBtn { width: auto; }
+            textarea { height: 320px; font-size: 1.1rem; }
+        }
+
+        /* ==================================================
+           PRINT-SPECIFIC STYLES
+           ==================================================
+        */
+        #printArea { display: none; }
+        @media print {
+            body * { visibility: hidden; }
+            #printArea {
+                display: block;
+                visibility: visible;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                color: #000000;
+                background-color: #ffffff;
+                font-family: Georgia, serif;
+                font-size: 12pt;
+                line-height: 1.8;
+                padding: 40px;
+                white-space: pre-wrap;
+            }
+            @page { size: auto; margin: 20mm; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header containing branding alongside the toggle -->
+    <div class="header-wrapper">
+        <div class="title-area">
+            <h1>Write it here. Let it go.</h1>
+            <p class="subtitle">No accounts. No logs. Securely export or release your thoughts into the void.</p>
+        </div>
+        <button id="themeToggleBtn" onclick="toggleTheme()">Light Mode</button>
+    </div>
+
+    <div class="container">
+        <textarea id="editor" placeholder="Pour your failures, anger, or frustrations out..."></textarea>
+        
+        <div class="control-panel">
+            <div class="save-container">
+                <select id="formatSelect">
+                    <option value="txt">.txt (Text)</option>
+                    <option value="pdf">.pdf (Document)</option>
+                    <option value="jpg">.jpg (Image)</option>
+                </select>
+                <button id="downloadBtn" onclick="handleDownload()">Save Copy</button>
+            </div>
+            
+            <button id="releaseBtn" onclick="releaseToTheVoid()">Release into the Void</button>
+        </div>
+    </div>
+
+    <canvas id="textCanvas" style="display:none;"></canvas>
+    <div id="printArea"></div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-theme');
+            
+            const btn = document.getElementById('themeToggleBtn');
+            if (body.classList.contains('light-theme')) {
+                btn.innerText = "Dark Mode";
+            } else {
+                btn.innerText = "Light Mode";
+            }
+        }
+
+        function handleDownload() {
+            const text = document.getElementById('editor').value;
+            const format = document.getElementById('formatSelect').value;
+            
+            if (!text.trim()) {
+                alert("There is nothing written to save yet!");
+                return;
+            }
+
+            const date = new Date().toISOString().slice(0,10);
+            const filename = `my-thoughts-${date}.${format}`;
+
+            if (format === 'txt') {
+                downloadAsTxt(text, filename);
+            } else if (format === 'pdf') {
+                downloadAsPdf(text);
+            } else {
+                downloadAsImage(text, filename, format);
+            }
+        }
+
+        function downloadAsTxt(text, filename) {
+            const blob = new Blob([text], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = window.URL.createObjectURL(blob);
+            link.click();
+            window.URL.revokeObjectURL(link.href);
+        }
+
+        function downloadAsPdf(text) {
+            const printArea = document.getElementById('printArea');
+            const dateStr = new Date().toLocaleDateString();
+            const formattedContent = `PRIVATE REFLECTION — ${dateStr}\n\n${text}`;
+            
+            printArea.innerText = formattedContent;
+            window.print();
+            printArea.innerText = '';
+        }
+
+        function downloadAsImage(text, filename, format) {
+            const canvas = document.getElementById('textCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const padding = 40;
+            const fontSize = 20;
+            const lineHeight = 30;
+            const width = 800; 
+            
+            const maxTextWidth = width - (padding * 2);
+            const lines = [];
+            const paragraphs = text.split('\n');
+
+            ctx.font = `${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+
+            paragraphs.forEach(para => {
+                if(para.trim() === '') {
+                    lines.push('');
+                    return;
+                }
+                let words = para.split(' ');
+                let currentLine = '';
+
+                for(let n = 0; n < words.length; n++) {
+                    let testLine = currentLine + words[n] + ' ';
+                    let metrics = ctx.measureText(testLine);
+                    if (metrics.width > maxTextWidth && n > 0) {
+                        lines.push(currentLine.trim());
+                        currentLine = words[n] + ' ';
+                    } else {
+                        currentLine = testLine;
+                    }
+                }
+                lines.push(currentLine.trim());
+            });
+
+            const height = Math.max(400, (lines.length * lineHeight) + (padding * 2) + 60);
+            canvas.width = width;
+            canvas.height = height;
+
+            ctx.font = `20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+
+            const isLightMode = document.body.classList.contains('light-theme');
+            
+            ctx.fillStyle = isLightMode ? '#ffffff' : '#1a1a1a';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.strokeStyle = isLightMode ? '#e0e0e0' : '#2a2a2a';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(10, 10, width - 20, height - 20);
+
+            ctx.fillStyle = isLightMode ? '#111111' : '#ffffff';
+            ctx.textBaseline = 'top';
+            
+            let currentY = padding;
+            lines.forEach(line => {
+                ctx.fillText(line, padding, currentY);
+                currentY += lineHeight;
+            });
+
+            ctx.font = 'italic 14px sans-serif';
+            ctx.fillStyle = isLightMode ? '#888888' : '#555555';
+            ctx.fillText('Generated privately at The Void.', padding, height - padding);
+
+            const mimeType = format === 'jpg' ? 'image/jpeg' : 'image/png';
+            const imageURI = canvas.toDataURL(mimeType, 0.9);
+            
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = imageURI;
+            link.click();
+        }
+
+        function releaseToTheVoid() {
+            const editor = document.getElementById('editor');
+            const buttons = [
+                document.getElementById('releaseBtn'),
+                document.getElementById('downloadBtn'),
+                document.getElementById('formatSelect'),
+                document.getElementById('themeToggleBtn')
+            ];
+            
+            if (!editor.value.trim()) return;
+
+            editor.disabled = true;
+            buttons.forEach(btn => btn.disabled = true);
+            editor.classList.add('fade-out');
+
+            setTimeout(() => {
+                editor.value = '';
+                editor.classList.remove('fade-out');
+                
+                editor.disabled = false;
+                buttons.forEach(btn => btn.disabled = false);
+                editor.focus();
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
